@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma Palavra de Deus para a Sua Vida</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(10,10,30,0.7), rgba(10,10,30,0.9)),
+                  url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255,215,0,0.7);
+    }
+
+    .versiculo {
+      font-size: 18px;
+      margin: 20px 0;
+      line-height: 1.5;
+      min-height: 120px;
+    }
+
+    .referencia {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #ffd700, #ffae00);
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+      margin-bottom: 10px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255,215,0,0.6);
+    }
+
+    .btn-apoio {
+      background: transparent;
+      border: 2px solid #ffd700;
+      color: #ffd700;
+    }
+
+    .btn-apoio:hover {
+      background: #ffd700;
+      color: #000;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 480px) {
+      .versiculo { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <div class="card">
+
+      <h1>📖 Palavra para sua Vida</h1>
+
+      <div class="versiculo" id="versiculo">
+        Toque no botão e receba uma palavra 🙏
+      </div>
+
+      <div class="referencia" id="referencia"></div>
+
+      <button class="btn" onclick="gerarVersiculo()">Receber Palavra</button>
+
+      <!-- BOTÃO DE APOIO -->
+      <a href="https://mpago.la/28M3UqU" target="_blank">
+        <button class="btn btn-apoio">💛 Apoie o projeto</button>
+      </a>
+
+      <div class="footer">✨ Deus fala com você todos os dias</div>
+
+    </div>
+  </div>
+
+  <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+  <script>
+    const versiculos = [
+      {
+        texto: "O Senhor é o meu pastor; nada me faltará.",
+        ref: "Salmos 23:1"
+      },
+      {
+        texto: "Tudo posso naquele que me fortalece.",
+        ref: "Filipenses 4:13"
+      },
+      {
+        texto: "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.",
+        ref: "Salmos 37:5"
+      },
+      {
+        texto: "Porque eu sei os planos que tenho para vocês.",
+        ref: "Jeremias 29:11"
+      }
+    ];
+
+    function gerarVersiculo() {
+      const aleatorio = Math.floor(Math.random() * versiculos.length);
+
+      document.getElementById("versiculo").innerText = versiculos[aleatorio].texto;
+      document.getElementById("referencia").innerText = versiculos[aleatorio].ref;
+
+      document.getElementById("clickSound").play();
+    }
+  </script>
+
+</body>
+</html>
